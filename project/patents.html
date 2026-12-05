@@ -1,15 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patents | 3D Printing History</title>
-  <meta name="description" content="Key 3D printing Patents from 1980s labs to today's desktop printers.">
-  <meta name="author" content="Dylan Henry">
-  <link rel="icon" type="image/svg+xml" href="images/logo-4-build-plate.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/project.css">
-  <script src="scripts/common.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patents &amp; Today | Extruding Plastic</title>
+    <meta name="description"
+        content="How the 2009 expiration of the FDM patent brought 3D printing to hobbyists, and where the industry is today.">
+    <meta name="author" content="Dylan Henry">
+    <link rel="icon" type="image/svg+xml" href="images/logo-4-build-plate.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/project.css">
+    <script src="scripts/common.js" defer></script>
 </head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-4-build-plate.svg" alt="" width="48" height="48">
+                Extruding Plastic
+            </a>
+            <button type="button" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="patents.html" aria-current="page">Patents &amp; Today</a></li>
+                    <li><a href="estimator.html">Print Estimator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h1>Patents &amp; Today</h1>
+            <p>Three major patents from the 1980s pretty much defined how 3D printers work. For about twenty years they
+                also kept printing expensive. When they ran out, printers moved from factories and labs to your desk.
+            </p>
+        </section>
+
+        <section class="prose">
+            <h2>The patents that started it</h2>
+            <div class="table-wrap">
+                <table>
+                    <caption>Founding 3D printing patents</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Process</th>
+                            <th scope="col">Inventor</th>
+                            <th scope="col">U.S. patent</th>
+                            <th scope="col">Filed</th>
+                            <th scope="col">Granted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Stereolithography (SLA)</td>
+                            <td>Charles Hull</td>
+                            <td><a href="https://patents.google.com/patent/US4575330A/en">4,575,330</a></td>
+                            <td>1984</td>
+                            <td>1986</td>
+                        </tr>
+                        <tr>
+                            <td>Selective laser sintering (SLS)</td>
+                            <td>Carl Deckard</td>
+                            <td><a href="https://patents.google.com/patent/US4863538A/en">4,863,538</a></td>
+                            <td>1986</td>
+                            <td>1989</td>
+                        </tr>
+                        <tr>
+                            <td>Fused deposition modeling (FDM)</td>
+                            <td>S. Scott Crump</td>
+                            <td><a href="https://patents.google.com/patent/US5121329A/en">5,121,329</a></td>
+                            <td>1989</td>
+                            <td>1992</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>A patent gives an inventor the sole right to make and sell an invention for a set number of years. While
+                these patents were active, anyone selling a printer that used one of these methods needed a license, and
+                industrial machines often cost well over $10,000.</p>
+        </section>
+
+        <figure>
+            <img src="images/patents-fdm.webp" alt="A printer nozzle building a blue plastic part" width="800"
+                height="533" loading="lazy">
+            <figcaption>Fused deposition modeling: melted plastic is pushed through a hot nozzle and laid down one layer
+                at a time.</figcaption>
+        </figure>
+
+        <section class="prose">
+            <h2>2009: the door opens for everyone</h2>
+            <p>Scott Crump's FDM patent expired in 2009. The open-source RepRap project had already shared free plans
+                for printers that melt plastic through a nozzle, and now companies could sell those machines without a
+                license. MakerBot launched that year and sold its first printer as a $750 kit.</p>
+            <p>Stratasys owned the trademark on “FDM”, and was VERY litigous about it, so the hobby community named the
+                same process fused filament fabrication, or FFF. Prices kept falling. By 2018 a complete entry-level
+                printer would cost around $200.</p>
+            <p>The pattern repeated in January 2014, when a key laser sintering patent expired and opened the door to
+                lower-cost (still very expensive for the typical hobbyist) powder printers.</p>
+        </section>
+
+        <section>
+            <h2>Consumer vs. industrial</h2>
+            <div class="compare">
+                <article>
+                    <h3>Consumer</h3>
+                    <ul>
+                        <li>Filament (FDM) and resin printers</li>
+                        <li>From about $200 to a few thousand dollars</li>
+                        <li>PLA, PETG, TPU, Resin, and increasingly advanced materials such as ABS, Nylon, Carbon Fiber
+                            infused materials and even PEEK</li>
+                        <li>Replacement parts, hobby projects, cosplay, and classrooms</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>Industrial</h3>
+                    <ul>
+                        <li>Laser sintering, metal powder printing, and large-format FDM</li>
+                        <li>Tens of thousands to more than a million dollars</li>
+                        <li>Nylon, high-temperature plastics, medical-grade plastics, titanium, and steel</li>
+                        <li>Finished production parts, factory tooling, prototypes, implants</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Where it's used today</h2>
+            <div class="uses">
+                <article>
+                    <h3>Rapid prototyping</h3>
+                    <p>Designers print a test part overnight or even in a few hours instead of waiting weeks for a
+                        machined or molded prototype, so they can try more ideas before they commit to a final design.
+                    </p>
+                </article>
+                <article>
+                    <h3>Medical</h3>
+                    <p>Hearing aids, clear dental aligners, and surgical guides can be printed to fit one patient. In
+                        2015 the FDA approved Spritam, the first 3D-printed prescription drug.</p>
+                </article>
+                <article>
+                    <h3>Aerospace</h3>
+                    <p>GE prints the fuel nozzle tip for its LEAP jet engine as a single part. It replaced 20 separately
+                        welded pieces and is 25 percent lighter.</p>
+                </article>
+            </div>
+        </section>
+
+        <figure>
+            <img src="images/patents-industrial.webp"
+                alt="Metal lattice cubes made by 3D printing, next to a paper clip" width="800" height="533"
+                loading="lazy">
+            <figcaption>Metal parts printed from powder. Industrial printers make finished parts like these for engines
+                and medical implants.</figcaption>
+        </figure>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentyear"></span> Dylan Henry · Extruding Plastic</p>
+        <p id="lastModified"></p>
+        <p><a href="references.html">References and image credits</a></p>
+    </footer>
+</body>
+
+</html>

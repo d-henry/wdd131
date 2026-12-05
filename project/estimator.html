@@ -1,16 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estimator | 3D Printing History</title>
-  <meta name="description" content="3D Print Cost Estimator Tool By Dylan Henry">
-  <meta name="author" content="Dylan Henry">
-  <link rel="icon" type="image/svg+xml" href="images/logo-4-build-plate.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/project.css">
-  <script src="scripts/common.js" defer></script>
-  <script src="scripts/estimator.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Estimator | Extruding Plastic</title>
+    <meta name="description"
+        content="Estimate the filament and electricity cost of a 3D print and keep a history of past estimates.">
+    <meta name="author" content="Dylan Henry">
+    <link rel="icon" type="image/svg+xml" href="images/logo-4-build-plate.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/project.css">
+    <script src="scripts/common.js" defer></script>
+    <script src="scripts/estimator.js" defer></script>
 </head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-4-build-plate.svg" alt="" width="48" height="48">
+                Extruding Plastic
+            </a>
+            <button type="button" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="patents.html">Patents &amp; Today</a></li>
+                    <li><a href="estimator.html" aria-current="page">Print Estimator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h1>Print Estimator</h1>
+            <p>Find out how long a print will take, what it really costs to make, and what to charge for it. Costs
+                include
+                filament, electricity, printer wear, and a buffer for failed prints. Estimates are saved in this browser
+                so you
+                can compare them later.</p>
+        </section>
+
+        <div class="estimator">
+            <form id="estimate-form" class="estimate-form" action="estimator.html" method="get">
+                <div class="field">
+                    <label for="model-name">Model name</label>
+                    <input type="text" id="model-name" name="modelName" placeholder="Phone stand" maxlength="60">
+                </div>
+
+                <fieldset>
+                    <legend>Filament</legend>
+                    <div class="field">
+                        <label for="grams">Model weight (g)</label>
+                        <input type="number" id="grams" name="grams" min="0.1" step="0.1" required>
+                    </div>
+                    <div class="field">
+                        <label for="spool-price">Spool price ($)</label>
+                        <input type="number" id="spool-price" name="spoolPrice" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="field">
+                        <label for="spool-grams">Spool weight (g)</label>
+                        <input type="number" id="spool-grams" name="spoolGrams" min="1" step="1" value="1000" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Printer</legend>
+                    <div class="field">
+                        <label for="feed-rate">Feed rate (g per hour)</label>
+                        <input type="number" id="feed-rate" name="feedRate" min="0.1" step="0.1" value="20" required>
+                    </div>
+                    <div class="field">
+                        <label for="watts">Power draw (W)</label>
+                        <input type="number" id="watts" name="watts" min="1" step="1" value="105" required>
+                    </div>
+                    <div class="field">
+                        <label for="rate">Electricity rate ($ per kWh)</label>
+                        <input type="number" id="rate" name="rate" min="0" step="0.01" value="0.15" required>
+                    </div>
+                    <div class="field">
+                        <label for="printer-price">Printer price ($)</label>
+                        <input type="number" id="printer-price" name="printerPrice" min="0" step="0.01" value="399"
+                            required>
+                    </div>
+                    <div class="field">
+                        <label for="lifespan">Expected printer lifespan (hours)</label>
+                        <input type="number" id="lifespan" name="lifespan" min="1" step="1" value="5000" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Pricing</legend>
+                    <div class="field">
+                        <label for="failure-rate">Failed prints (%)</label>
+                        <input type="number" id="failure-rate" name="failureRate" min="0" max="99" step="1" value="10"
+                            required>
+                    </div>
+                    <div class="field">
+                        <label for="markup">Markup (%)</label>
+                        <input type="number" id="markup" name="markup" min="1" step="1" value="100" required>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="button">Estimate cost</button>
+                <p id="form-error" class="error" role="alert" hidden></p>
+            </form>
+
+            <div>
+                <section id="result" class="result" aria-live="polite" hidden>
+                    <h2 id="result-name">Estimate</h2>
+                    <dl>
+                        <dt>Print time</dt>
+                        <dd id="result-time"></dd>
+                        <dt>Filament</dt>
+                        <dd id="result-filament"></dd>
+                        <dt>Electricity</dt>
+                        <dd id="result-power"></dd>
+                        <dt>Printer wear</dt>
+                        <dd id="result-wear"></dd>
+                        <dt class="total">Cost with failure buffer</dt>
+                        <dd id="result-cost" class="total"></dd>
+                        <dt>Suggested price</dt>
+                        <dd id="result-price"></dd>
+                        <dt>Profit</dt>
+                        <dd id="result-profit"></dd>
+                    </dl>
+                </section>
+
+                <section class="history" aria-labelledby="history-heading">
+                    <h2 id="history-heading">Saved estimates</h2>
+                    <ul id="history-list">
+                        <li class="empty">No saved estimates yet.</li>
+                    </ul>
+                    <p id="history-total" hidden></p>
+                    <button type="button" id="clear-history" class="button secondary" hidden>Clear history</button>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentyear"></span> Dylan Henry · Extruding Plastic</p>
+        <p id="lastModified"></p>
+        <p><a href="references.html">References and image credits</a></p>
+    </footer>
+</body>
+
+</html>

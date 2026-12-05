@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Site Plan | Extruding Plastic</title>
-    <meta name="description" content="Site plan for Extruding Plastic, a website with a brief description of the history and commercialization of 3D printing.">
+    <meta name="description"
+        content="Site plan for Extruding Plastic, a website with a brief description of the history and commercialization of 3D printing.">
     <meta name="author" content="Dylan Henry">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +68,7 @@
 
         <section>
             <h2>Wireframes</h2>
-            <p>There will be four pages</p>
+            <p>There will be four main pages, plus a References page linked from the footer.</p>
             <ul>
                 <li>
                     <h3>Home page</h3>
@@ -75,6 +76,8 @@
                     <p>Three cards linking to the other pages</p>
                     <p>Small JS touch: a random "3D printing fact" pulled from an array of objects, which when clicked
                         shows another fact. bit of an almost easter egg.</p>
+                    <p>Newsletter signup form below the fact box. It's a demo: it shows a thank-you message and doesn't
+                        send anything.</p>
                 </li>
 
                 <li>
@@ -83,8 +86,8 @@
                     <p>timeline will be built with JS from an array of objects year, title, description, image,
                         category.
                         using template literals.</p>
-                    <p>filter buttons by technology or era? filter(), event listeners, or conditionals, not sure yet.
-                    </p>
+                    <p>Filter buttons by era (Origins, Open source, Mainstream) using filter(), event listeners, and
+                        conditionals.</p>
                     <p>lazy-load all the images, give them a fade-in or something.</p>
                 </li>
 
@@ -100,9 +103,10 @@
                 <li>
                     <h3>Print Estimator</h3>
                     <p>I'm going to port in a version of my CSE111 project that estimated print costs</p>
-                    <p>Form inputs: model weight in grams, spool price and weight in grams, print hours, electricity
-                        cost /
-                        kwh</p>
+                    <p>Form inputs: model weight, spool price and weight, feed rate, printer power (default 105 W, Bambu
+                        Lab's listed average for a P1S printing PLA), electricity rate, printer price and lifespan,
+                        failure rate, and markup. Like my CSE111 project, it estimates print time, total cost, a
+                        suggested price, and profit.</p>
                     <p>shows a cost breakdown and saves past estimates to localStorage with a "clear History"</p>
                     <p>this covers my form, localStorage, objects, and array methods and conditionals requirements in a
                         single page.</p>
@@ -111,20 +115,20 @@
                 <li>
                     <h3>Wireframes for Home page</h3>
                     <div class="wireframes">
-                        <img src="./images/desktop-wireframe.webp" alt="Desktop Wireframe for the Home page">
-                        <img src="./images/mobile-wireframe.webp" alt="Mobile Wireframe for the Home page">
+                        <img src="./images/desktop-wireframe.webp" alt="Desktop wireframe for the Home page"
+                            width="1125" height="1593" loading="lazy">
+                        <img src="./images/mobile-wireframe.webp" alt="Mobile wireframe for the Home page" width="712"
+                            height="1546" loading="lazy">
                     </div>
-                    <p>I know I know only two wireframes... It's my first time using figma and i SUCK at it. Those took me FOREVER!</p>
+                    <p>Both wireframes were made in Figma. The other pages follow the same header, footer, and card
+                        layout.</p>
                 </li>
             </ul>
         </section>
     </main>
 
     <footer>
-        <p>©
-            <span id="currentyear"></span>
-            Dylan Henry, Utah, USA
-        </p>
+        <p>&copy; <span id="currentyear"></span> Dylan Henry · Extruding Plastic</p>
         <p id="lastModified"></p>
     </footer>
 </body>

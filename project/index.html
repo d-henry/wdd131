@@ -1,16 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | 3D Printing History</title>
-  <meta name="description" content="The Home Page of 3D Printing History">
-  <meta name="author" content="Dylan Henry">
-  <link rel="icon" type="image/svg+xml" href="images/logo-4-build-plate.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/project.css">
-  <script src="scripts/common.js" defer></script>
-  <script src="scripts/home.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Extruding Plastic</title>
+    <meta name="description"
+        content="Extruding Plastic: how 3D printing went from 1980s industrial labs to the printer on your desk.">
+    <meta name="author" content="Dylan Henry">
+    <link rel="icon" type="image/svg+xml" href="images/logo-4-build-plate.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/project.css">
+    <script src="scripts/common.js" defer></script>
+    <script src="scripts/home.js" defer></script>
 </head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-4-build-plate.svg" alt="" width="48" height="48">
+                Extruding Plastic
+            </a>
+            <button type="button" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="patents.html">Patents &amp; Today</a></li>
+                    <li><a href="estimator.html">Print Estimator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <h1><span>The History of</span> 3D Printing</h1>
+                <p class="tagline">How 3D printing went from industrial labs to your desk.</p>
+                <div class="hero-actions">
+                    <a class="button" href="timeline.html">Explore the Timeline</a>
+                    <a class="button secondary" href="estimator.html">Estimate a Print</a>
+                </div>
+            </div>
+            <img src="images/hero.webp"
+                alt="A white desktop 3D printer making a red part next to a laptop in a workshop" width="1200"
+                height="800" fetchpriority="high">
+        </section>
+
+        <div class="cards">
+            <article class="card">
+                <img src="images/card-timeline.webp"
+                    alt="An early RepRap Mendel printer built from threaded rods and printed parts" width="600"
+                    height="400" loading="lazy">
+                <h2><a href="timeline.html">Timeline</a></h2>
+                <p>Twelve milestones, from a 1981 research paper to printers that cost less than a phone.</p>
+            </article>
+            <article class="card">
+                <img src="images/card-patents.webp" alt="Close-up of a hot nozzle extruding a drop of melted plastic"
+                    width="600" height="400" loading="lazy">
+                <h2><a href="patents.html">Patents &amp; Today</a></h2>
+                <p>How one expired patent in 2009 put printers on hobbyists' desks, and where the industry is now.</p>
+            </article>
+            <article class="card">
+                <img src="images/card-estimator.webp" alt="A spool of red filament on a 3D-printed spool holder"
+                    width="600" height="400" loading="lazy">
+                <h2><a href="estimator.html">Print Estimator</a></h2>
+                <p>Work out what a print really costs in filament and electricity.</p>
+            </article>
+        </div>
+
+        <section class="fact-box" aria-labelledby="fact-heading">
+            <h2 id="fact-heading">Did you know?</h2>
+            <p id="fact-topic">How it works</p>
+            <p id="fact-text">3D printers build objects one thin layer at a time.</p>
+            <button type="button" id="next-fact" class="button secondary">Show another fact</button>
+        </section>
+
+        <section class="newsletter" aria-labelledby="newsletter-heading">
+            <h2 id="newsletter-heading">Get the newsletter</h2>
+            <p>New printers, new materials, and the next milestones, about once a month.</p>
+            <form id="newsletter-form" action="index.html" method="get">
+                <label for="email">Email address</label>
+                <div class="field-row">
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+                        required>
+                    <button type="submit" class="button">Sign up</button>
+                </div>
+            </form>
+            <p id="newsletter-thanks" class="thanks" role="status" hidden></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentyear"></span> Dylan Henry · Extruding Plastic</p>
+        <p id="lastModified"></p>
+        <p><a href="references.html">References and image credits</a></p>
+    </footer>
+</body>
+
+</html>

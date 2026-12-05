@@ -1,16 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Timeline | 3D Printing History</title>
-  <meta name="description" content="Key 3D printing milestones from 1980s labs to today's desktop printers.">
-  <meta name="author" content="Dylan Henry">
-  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/project.css">
-  <script src="scripts/common.js" defer></script>
-  <script src="scripts/timeline.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline | Extruding Plastic</title>
+    <meta name="description" content="Key 3D printing milestones from 1980s labs to today's desktop printers.">
+    <meta name="author" content="Dylan Henry">
+    <link rel="icon" type="image/svg+xml" href="images/logo-4-build-plate.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/project.css">
+    <script src="scripts/common.js" defer></script>
+    <script src="scripts/timeline.js" defer></script>
 </head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-4-build-plate.svg" alt="" width="48" height="48">
+                Extruding Plastic
+            </a>
+            <button type="button" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="timeline.html" aria-current="page">Timeline</a></li>
+                    <li><a href="patents.html">Patents &amp; Today</a></li>
+                    <li><a href="estimator.html">Print Estimator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h1>Timeline</h1>
+            <p>Twelve moments that took 3D printing from a research lab to millions of desks. Pick an era to narrow the
+                list.</p>
+        </section>
+
+        <div class="filters" role="group" aria-label="Filter by era">
+            <button type="button" class="button secondary" data-era="all" aria-pressed="true">All</button>
+            <button type="button" class="button secondary" data-era="origins" aria-pressed="false">Origins
+                (1981–1999)</button>
+            <button type="button" class="button secondary" data-era="open-source" aria-pressed="false">Open source
+                (2000–2012)</button>
+            <button type="button" class="button secondary" data-era="mainstream" aria-pressed="false">Mainstream
+                (2013–now)</button>
+        </div>
+        <p id="count" aria-live="polite">Showing 12 of 12 milestones</p>
+
+        <ol id="timeline" class="timeline"></ol>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentyear"></span> Dylan Henry · Extruding Plastic</p>
+        <p id="lastModified"></p>
+        <p><a href="references.html">References and image credits</a></p>
+    </footer>
+</body>
+
+</html>
